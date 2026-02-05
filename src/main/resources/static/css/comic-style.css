@@ -1,0 +1,553 @@
+/* Comic Book Theme CSS */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Comic+Neue&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --comic-red: #FF1744;
+    --comic-blue: #2196F3;
+    --comic-yellow: #FFD600;
+    --comic-purple: #9C27B0;
+    --comic-green: #4CAF50;
+    --comic-orange: #FF6F00;
+    --comic-text: #1a1a1a;
+    --comic-bg: #FFF9E6;
+    --comic-shadow: 3px 3px 0px rgba(0,0,0,0.3);
+}
+
+body {
+    font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #FFE082 0%, #FFD600 50%, #FFC107 100%);
+    background-attachment: fixed;
+    color: var(--comic-text);
+    min-height: 100vh;
+}
+
+/* Navigation Bar */
+nav {
+    background: linear-gradient(90deg, var(--comic-red) 0%, var(--comic-purple) 50%, var(--comic-blue) 100%);
+    padding: 20px 30px;
+    box-shadow: var(--comic-shadow);
+    border-bottom: 5px solid var(--comic-text);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+nav .logo {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 32px;
+    color: var(--comic-yellow);
+    text-shadow: 3px 3px 0px var(--comic-text), 6px 6px 0px rgba(0,0,0,0.2);
+    letter-spacing: 2px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 10px 20px;
+    background: rgba(255,255,255,0.2);
+    border: 3px solid white;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.3);
+}
+
+nav a:hover {
+    background: white;
+    color: var(--comic-red);
+    transform: rotate(-2deg) scale(1.1);
+    box-shadow: 5px 5px 0px rgba(0,0,0,0.4);
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Page Title */
+h1, h2 {
+    font-family: 'Fredoka One', sans-serif;
+    letter-spacing: 2px;
+    text-shadow: 3px 3px 0px rgba(255,255,255,0.5);
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+h1 {
+    font-size: 48px;
+    color: var(--comic-red);
+    border-bottom: 5px dashed var(--comic-blue);
+}
+
+h2 {
+    font-size: 32px;
+    color: var(--comic-purple);
+    border-bottom: 4px dashed var(--comic-orange);
+}
+
+/* Buttons */
+.btn {
+    font-family: 'Comic Neue', cursive;
+    font-weight: bold;
+    padding: 12px 24px;
+    border: 3px solid var(--comic-text);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: var(--comic-shadow);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 5px 8px 0px rgba(0,0,0,0.4);
+}
+
+.btn:active {
+    transform: translateY(-1px);
+    box-shadow: 2px 2px 0px rgba(0,0,0,0.3);
+}
+
+.btn-primary {
+    background: var(--comic-red);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #FF5252;
+}
+
+.btn-secondary {
+    background: var(--comic-blue);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #42A5F5;
+}
+
+.btn-success {
+    background: var(--comic-green);
+    color: white;
+}
+
+.btn-success:hover {
+    background: #66BB6A;
+}
+
+.btn-warning {
+    background: var(--comic-orange);
+    color: white;
+}
+
+.btn-warning:hover {
+    background: #FF8F00;
+}
+
+.btn-danger {
+    background: #D32F2F;
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #F44336;
+}
+
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+/* Cards */
+.card {
+    background: white;
+    border: 4px solid var(--comic-text);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 6px 6px 0px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: rotate(1deg) translateY(-5px);
+    box-shadow: 8px 8px 0px rgba(0,0,0,0.4);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(255,255,255,0.1), transparent);
+    pointer-events: none;
+}
+
+.card-header {
+    background: linear-gradient(90deg, var(--comic-yellow), var(--comic-orange));
+    margin: -25px -25px 15px -25px;
+    padding: 15px 25px;
+    border-bottom: 3px solid var(--comic-text);
+}
+
+.card-title {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 24px;
+    color: var(--comic-red);
+    text-shadow: 2px 2px 0px rgba(255,255,255,0.5);
+}
+
+/* Forms */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+label {
+    font-weight: bold;
+    font-size: 16px;
+    color: var(--comic-text);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+input, select, textarea {
+    font-family: 'Comic Neue', cursive;
+    padding: 12px;
+    border: 3px solid var(--comic-text);
+    border-radius: 8px;
+    font-size: 16px;
+    background: white;
+    color: var(--comic-text);
+    box-shadow: inset 2px 2px 0px rgba(0,0,0,0.1);
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    background: var(--comic-yellow);
+    border-color: var(--comic-red);
+    box-shadow: 0 0 0 4px rgba(255,23,68,0.2), inset 2px 2px 0px rgba(0,0,0,0.1);
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: var(--comic-shadow);
+    border: 3px solid var(--comic-text);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+thead {
+    background: linear-gradient(90deg, var(--comic-red), var(--comic-purple));
+    color: white;
+}
+
+th {
+    padding: 15px;
+    text-align: left;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 3px solid var(--comic-text);
+    font-family: 'Fredoka One', sans-serif;
+}
+
+td {
+    padding: 15px;
+    border-bottom: 2px dotted var(--comic-yellow);
+}
+
+tbody tr {
+    transition: all 0.2s ease;
+}
+
+tbody tr:hover {
+    background: var(--comic-yellow);
+    transform: scaleX(1.02);
+}
+
+/* Grid Layout */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.grid-item {
+    background: white;
+    border: 4px solid var(--comic-text);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 5px 5px 0px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.grid-item:hover {
+    transform: rotate(-2deg) scale(1.05);
+    box-shadow: 8px 8px 0px rgba(0,0,0,0.4);
+}
+
+.grid-item-header {
+    background: var(--comic-blue);
+    color: white;
+    padding: 15px;
+    margin: -20px -20px 15px -20px;
+    border-bottom: 3px solid var(--comic-text);
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 20px;
+    text-transform: uppercase;
+}
+
+/* Status Badges */
+.badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    border: 2px solid var(--comic-text);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.badge-success {
+    background: var(--comic-green);
+    color: white;
+}
+
+.badge-danger {
+    background: var(--comic-red);
+    color: white;
+}
+
+.badge-warning {
+    background: var(--comic-orange);
+    color: white;
+}
+
+.badge-info {
+    background: var(--comic-blue);
+    color: white;
+}
+
+/* Comic Effects */
+.pow {
+    font-family: 'Fredoka One', sans-serif;
+    font-size: 24px;
+    color: var(--comic-red);
+    text-shadow: 2px 2px 0px black, 4px 4px 0px var(--comic-yellow);
+    transform: rotate(-15deg) skew(-10deg);
+    animation: pow 0.5s ease-out;
+}
+
+@keyframes pow {
+    0% {
+        transform: rotate(-15deg) skew(-10deg) scale(0.5);
+        opacity: 0;
+    }
+    50% {
+        transform: rotate(-15deg) skew(-10deg) scale(1.2);
+    }
+    100% {
+        transform: rotate(-15deg) skew(-10deg) scale(1);
+        opacity: 1;
+    }
+}
+
+.alert {
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 4px solid var(--comic-text);
+    font-weight: bold;
+    box-shadow: var(--comic-shadow);
+}
+
+.alert-success {
+    background: var(--comic-green);
+    color: white;
+}
+
+.alert-danger {
+    background: var(--comic-red);
+    color: white;
+}
+
+.alert-warning {
+    background: var(--comic-orange);
+    color: white;
+}
+
+.alert-info {
+    background: var(--comic-blue);
+    color: white;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background: var(--comic-bg);
+    margin: 10% auto;
+    padding: 30px;
+    border: 5px solid var(--comic-text);
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 10px 10px 0px rgba(0,0,0,0.5);
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.close {
+    color: var(--comic-red);
+    float: right;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.close:hover {
+    color: var(--comic-text);
+    transform: scale(1.3) rotate(90deg);
+}
+
+/* Utilities */
+.text-center {
+    text-align: center;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.text-success { color: var(--comic-green); }
+.text-danger { color: var(--comic-red); }
+.text-warning { color: var(--comic-orange); }
+.text-info { color: var(--comic-blue); }
+
+/* Responsive */
+@media (max-width: 768px) {
+    nav .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        justify-content: center;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-content {
+        width: 95%;
+        margin: 30% auto;
+    }
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--comic-yellow);
+    border-top-color: var(--comic-red);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Comic effect for text */
+.comic-text {
+    font-family: 'Fredoka One', sans-serif;
+    text-shadow: 3px 3px 0px rgba(0,0,0,0.3);
+    letter-spacing: 2px;
+}

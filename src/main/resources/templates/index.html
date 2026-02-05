@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Manager - Modern Feed</title>
+    <link rel="stylesheet" href="css/instagram-style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">📚 LibraryHub</div>
+            <ul>
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="books.html">📚 Books</a></li>
+                <li><a href="members.html">👥 Members</a></li>
+                <li><a href="borrows.html">📤 Borrows</a></li>
+                <li><a href="categories.html">🏷️ Categories</a></li>
+                <li><a href="fines.html">💰 Fines</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Welcome Section -->
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h1>📚 Welcome to LibraryHub</h1>
+            <p style="font-size: 16px; color: var(--ig-text-light); margin-bottom: 30px;">
+                Manage your library like never before. Discover, organize, and share books in a modern way.
+            </p>
+        </div>
+
+        <!-- Quick Actions Grid -->
+        <div class="grid" style="margin-bottom: 40px;">
+            <!-- Books Card -->
+            <div class="grid-item" onclick="window.location.href='books.html'">
+                <div style="font-size: 48px; margin-bottom: 12px;">📚</div>
+                <h3 style="font-size: 18px; margin-bottom: 8px;">Browse Books</h3>
+                <p style="color: var(--ig-text-light); flex-grow: 1;">Explore our extensive collection of books</p>
+                <div style="display: flex; gap: 8px; margin-top: 16px;">
+                    <button class="btn btn-primary" style="flex: 1; margin: 0;">View All</button>
+                </div>
+            </div>
+
+            <!-- Members Card -->
+            <div class="grid-item" onclick="window.location.href='members.html'">
+                <div style="font-size: 48px; margin-bottom: 12px;">👥</div>
+                <h3 style="font-size: 18px; margin-bottom: 8px;">Members</h3>
+                <p style="color: var(--ig-text-light); flex-grow: 1;">Manage library members and profiles</p>
+                <div style="display: flex; gap: 8px; margin-top: 16px;">
+                    <button class="btn btn-secondary" style="flex: 1; margin: 0;">View All</button>
+                </div>
+            </div>
+
+            <!-- Borrowing Card -->
+            <div class="grid-item" onclick="window.location.href='borrows.html'">
+                <div style="font-size: 48px; margin-bottom: 12px;">📤</div>
+                <h3 style="font-size: 18px; margin-bottom: 8px;">Borrowing</h3>
+                <p style="color: var(--ig-text-light); flex-grow: 1;">Track book borrowings and returns</p>
+                <div style="display: flex; gap: 8px; margin-top: 16px;">
+                    <button class="btn btn-info" style="flex: 1; margin: 0;">View All</button>
+                </div>
+            </div>
+
+            <!-- Categories Card -->
+            <div class="grid-item" onclick="window.location.href='categories.html'">
+                <div style="font-size: 48px; margin-bottom: 12px;">🏷️</div>
+                <h3 style="font-size: 18px; margin-bottom: 8px;">Categories</h3>
+                <p style="color: var(--ig-text-light); flex-grow: 1;">Organize books by categories</p>
+                <div style="display: flex; gap: 8px; margin-top: 16px;">
+                    <button class="btn btn-secondary" style="flex: 1; margin: 0;">View All</button>
+                </div>
+            </div>
+
+            <!-- Fines Card -->
+            <div class="grid-item" onclick="window.location.href='fines.html'">
+                <div style="font-size: 48px; margin-bottom: 12px;">💰</div>
+                <h3 style="font-size: 18px; margin-bottom: 8px;">Fines</h3>
+                <p style="color: var(--ig-text-light); flex-grow: 1;">Manage library fines and penalties</p>
+                <div style="display: flex; gap: 8px; margin-top: 16px;">
+                    <button class="btn btn-danger" style="flex: 1; margin: 0;">View All</button>
+                </div>
+            </div>
+
+            <!-- Stats Card -->
+            <div class="grid-item">
+                <div style="font-size: 48px; margin-bottom: 12px;">📊</div>
+                <h3 style="font-size: 18px; margin-bottom: 8px;">Statistics</h3>
+                <p style="color: var(--ig-text-light); flex-grow: 1;">View library statistics and insights</p>
+                <div style="display: flex; gap: 8px; margin-top: 16px;">
+                    <button class="btn btn-primary" style="flex: 1; margin: 0;" onclick="loadStats()">Refresh</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Section -->
+        <div>
+            <h2 style="margin-bottom: 20px;">📈 Library Statistics</h2>
+            <div class="grid">
+                <div class="stat-card">
+                    <div style="font-size: 32px;">📚</div>
+                    <div class="stat-value" id="total-books">0</div>
+                    <div class="stat-label">Total Books</div>
+                </div>
+                <div class="stat-card">
+                    <div style="font-size: 32px;">👥</div>
+                    <div class="stat-value" id="total-members">0</div>
+                    <div class="stat-label">Active Members</div>
+                </div>
+                <div class="stat-card">
+                    <div style="font-size: 32px;">📤</div>
+                    <div class="stat-value" id="total-borrows">0</div>
+                    <div class="stat-label">Current Borrows</div>
+                </div>
+                <div class="stat-card">
+                    <div style="font-size: 32px;">💰</div>
+                    <div class="stat-value" id="total-fines">₹0</div>
+                    <div class="stat-label">Total Fines</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity Feed -->
+        <div style="margin-top: 40px;">
+            <h2 style="margin-bottom: 20px;">🔥 Recent Activity</h2>
+            <div id="activity-feed">
+                <div style="text-align: center; padding: 40px; color: var(--ig-text-light);">
+                    <p>Loading activity...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/instagram-api.js"></script>
+    <script>
+        // Load statistics on page load
+        async function loadStats() {
+            try {
+                showLoader();
+                const stats = await Promise.all([
+                    apiCall('GET', '/books'),
+                    apiCall('GET', '/members'),
+                    apiCall('GET', '/borrows'),
+                    apiCall('GET', '/fines')
+                ]);
+
+                const books = stats[0] || [];
+                const members = stats[1] || [];
+                const borrows = stats[2] || [];
+                const fines = stats[3] || [];
+
+                document.getElementById('total-books').textContent = books.length;
+                document.getElementById('total-members').textContent = members.length;
+                document.getElementById('total-borrows').textContent = borrows.length;
+                
+                const totalFines = fines.reduce((sum, fine) => sum + (fine.amount || 0), 0);
+                document.getElementById('total-fines').textContent = '₹' + totalFines.toFixed(2);
+
+                // Load recent activity
+                const allItems = [
+                    ...books.slice(0, 3).map(b => ({ ...b, type: 'book' })),
+                    ...members.slice(0, 3).map(m => ({ ...m, type: 'member' }))
+                ];
+                
+                loadItemsIntoFeed(allItems.slice(0, 5), 'activity-feed', 'mixed');
+                hideLoader();
+            } catch (error) {
+                hideLoader();
+                console.error('Error loading stats:', error);
+                showAlert('❌ Failed to load statistics', 'danger');
+            }
+        }
+
+        // Load stats when page loads
+        document.addEventListener('DOMContentLoaded', loadStats);
+
+        // Refresh stats every 30 seconds
+        setInterval(loadStats, 30000);
+    </script>
+</body>
+</html>

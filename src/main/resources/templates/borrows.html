@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📤 Borrows - LibraryHub</title>
+    <link rel="stylesheet" href="css/instagram-style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">📚 LibraryHub</div>
+            <ul>
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="books.html">📚 Books</a></li>
+                <li><a href="members.html">👥 Members</a></li>
+                <li><a href="borrows.html">📤 Borrows</a></li>
+                <li><a href="categories.html">🏷️ Categories</a></li>
+                <li><a href="fines.html">💰 Fines</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1>📤 Borrows</h1>
+
+        <!-- Add Borrow Form -->
+        <div class="card" id="add-form">
+            <div class="card-header">
+                <h2 class="card-title">➕ New Borrow Record</h2>
+            </div>
+            <form id="borrowForm" onsubmit="addBorrow(event)">
+                <div class="form-group">
+                    <label for="borrowMemberId">Member ID *</label>
+                    <input type="number" id="borrowMemberId" required placeholder="Enter member ID">
+                </div>
+                <div class="form-group">
+                    <label for="borrowBookId">Book ID *</label>
+                    <input type="number" id="borrowBookId" required placeholder="Enter book ID">
+                </div>
+                <div class="form-group">
+                    <label for="borrowDate">Borrow Date *</label>
+                    <input type="date" id="borrowDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="borrowDueDate">Due Date *</label>
+                    <input type="date" id="borrowDueDate" required>
+                </div>
+                <button type="submit" class="btn btn-primary">✨ Record Borrow ✨</button>
+            </form>
+        </div>
+
+        <!-- Borrows List -->
+        <div class="card mt-20">
+            <div class="card-header">
+                <h2 class="card-title">📖 Active Borrows</h2>
+            </div>
+            <div id="borrowsList" style="margin-top: 20px;">
+                <p class="text-center" style="padding: 40px 20px; font-size: 18px;">
+                    <div class="loading" style="display: inline-block; margin-right: 10px;"></div>
+                    Loading borrows...
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="hideModal('editModal')">&times;</span>
+            <h2>✏️ Edit Borrow</h2>
+            <form id="editForm" onsubmit="updateBorrow(event)">
+                <input type="hidden" id="editBorrowId">
+                <div class="form-group">
+                    <label for="editBorrowMemberId">Member ID *</label>
+                    <input type="number" id="editBorrowMemberId" required>
+                </div>
+                <div class="form-group">
+                    <label for="editBorrowBookId">Book ID *</label>
+                    <input type="number" id="editBorrowBookId" required>
+                </div>
+                <div class="form-group">
+                    <label for="editBorrowDate">Borrow Date *</label>
+                    <input type="date" id="editBorrowDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="editBorrowDueDate">Due Date *</label>
+                    <input type="date" id="editBorrowDueDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="editBorrowReturnDate">Return Date</label>
+                    <input type="date" id="editBorrowReturnDate">
+                </div>
+                <button type="submit" class="btn btn-success">💾 Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/instagram-api.js"></script>
+    <script>
+        // Load borrows on page load
+        window.addEventListener('load', loadBorrows);
+
+        async function loadBorrows() {
+            try {
+                const borrows = await apiCall('GET', '/borrows');
+                const borrowsList = document.getElementById('borrowsList');
+                
+                if (borrows.length === 0) {
+                    borrowsList.innerHTML = '<p class="text-center" style="padding: 40px 20px; font-size: 18px;">No borrow records found.</p>';
+                    return;
+                }
+
+                let html = '<div style="overflow-x: auto;"><table>';
+                html += '<thead><tr><th>Member ID</th><th>Book ID</th><th>Borrow Date</th><th>Due Date</th><th>Return Date</th><th>Status</th><th>Actions</th></tr></thead>';
+                html += '<tbody>';
+
+                borrows.forEach(borrow => {
+                    const isOverdue = new Date(borrow.dueDate) < new Date() && !borrow.returnDate;
+                    const status = borrow.returnDate ? '<span class="badge badge-success">Returned</span>' : 
+                                  isOverdue ? '<span class="badge badge-danger">Overdue</span>' : 
+                                  '<span class="badge badge-info">Active</span>';
+                    
+                    html += `<tr>
+                        <td>${borrow.memberId || 'N/A'}</td>
+                        <td>${borrow.bookId || 'N/A'}</td>
+                        <td>${formatDate(borrow.borrowDate)}</td>
+                        <td>${formatDate(borrow.dueDate)}</td>
+                        <td>${formatDate(borrow.returnDate) || '-'}</td>
+                        <td>${status}</td>
+                        <td>
+                            <button class="btn btn-sm btn-secondary" onclick="editBorrow(${borrow.id})">✏️ Edit</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteBorrow(${borrow.id})">🗑️ Delete</button>
+                        </td>
+                    </tr>`;
+                });
+
+                html += '</tbody></table></div>';
+                borrowsList.innerHTML = html;
+            } catch (error) {
+                console.error('Error loading borrows:', error);
+            }
+        }
+
+        async function addBorrow(event) {
+            event.preventDefault();
+
+            const borrow = {
+                memberId: parseInt(document.getElementById('borrowMemberId').value),
+                bookId: parseInt(document.getElementById('borrowBookId').value),
+                borrowDate: document.getElementById('borrowDate').value,
+                dueDate: document.getElementById('borrowDueDate').value,
+                returnDate: null
+            };
+
+            try {
+                await apiCall('POST', '/borrows', borrow);
+                showAlert('🤝 Borrow record created! POW!', 'success');
+                clearForm('borrowForm');
+                loadBorrows();
+            } catch (error) {
+                console.error('Error adding borrow:', error);
+            }
+        }
+
+        async function editBorrow(id) {
+            try {
+                const borrows = await apiCall('GET', '/borrows');
+                const borrow = borrows.find(b => b.id === id);
+                
+                if (borrow) {
+                    document.getElementById('editBorrowId').value = borrow.id;
+                    document.getElementById('editBorrowMemberId').value = borrow.memberId;
+                    document.getElementById('editBorrowBookId').value = borrow.bookId;
+                    document.getElementById('editBorrowDate').value = borrow.borrowDate;
+                    document.getElementById('editBorrowDueDate').value = borrow.dueDate;
+                    document.getElementById('editBorrowReturnDate').value = borrow.returnDate || '';
+                    showModal('editModal');
+                }
+            } catch (error) {
+                console.error('Error loading borrow:', error);
+            }
+        }
+
+        async function updateBorrow(event) {
+            event.preventDefault();
+
+            const id = document.getElementById('editBorrowId').value;
+            const borrow = {
+                id: parseInt(id),
+                memberId: parseInt(document.getElementById('editBorrowMemberId').value),
+                bookId: parseInt(document.getElementById('editBorrowBookId').value),
+                borrowDate: document.getElementById('editBorrowDate').value,
+                dueDate: document.getElementById('editBorrowDueDate').value,
+                returnDate: document.getElementById('editBorrowReturnDate').value || null
+            };
+
+            try {
+                await apiCall('PUT', `/borrows/${id}`, borrow);
+                showAlert('✨ Borrow record updated! BOOM!', 'success');
+                hideModal('editModal');
+                loadBorrows();
+            } catch (error) {
+                console.error('Error updating borrow:', error);
+            }
+        }
+
+        async function deleteBorrow(id) {
+            if (confirm('🗑️ Are you sure you want to delete this borrow record?')) {
+                try {
+                    await apiCall('DELETE', `/borrows/${id}`);
+                    showAlert('💥 Borrow record deleted!', 'success');
+                    loadBorrows();
+                } catch (error) {
+                    console.error('Error deleting borrow:', error);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
